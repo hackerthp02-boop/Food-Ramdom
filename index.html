@@ -2,261 +2,389 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Food Random App</title>
 
-<title>สุ่มอาหาร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <style>
-  *{
-    box-sizing:border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Kanit',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff9966,#ff5e62);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.app{
+  width:100%;
+  max-width:560px;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  padding:25px;
+  color:white;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  font-size:34px;
+}
+
+.header p{
+  opacity:.9;
+  margin-top:5px;
+}
+
+.categories{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.category-btn{
+  border:none;
+  border-radius:18px;
+  padding:14px;
+  font-size:16px;
+  font-family:'Kanit',sans-serif;
+  background:rgba(255,255,255,.18);
+  color:white;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.category-btn:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.3);
+}
+
+.category-btn.active{
+  background:white;
+  color:#ff5e62;
+  font-weight:700;
+}
+
+.food-card{
+  background:rgba(255,255,255,.18);
+  border-radius:25px;
+  text-align:center;
+  margin-bottom:20px;
+  padding:40px 20px;
+  min-height:180px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.food-name{
+  font-size:40px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.google-link{
+  display:none;
+  margin-top:14px;
+  font-size:14px;
+}
+
+.google-link a{
+  color:white;
+  opacity:.9;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.5);
+}
+
+.google-link a:hover{
+  opacity:1;
+}
+
+.spin{
+  animation:shake .12s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(-3px)}
+  25%{transform:translateX(3px)}
+  50%{transform:translateY(-2px)}
+  75%{transform:translateY(2px)}
+  100%{transform:translateX(0)}
+}
+
+.controls{
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.controls button{
+  flex:1;
+  border:none;
+  border-radius:18px;
+  padding:16px;
+  font-size:18px;
+  font-family:'Kanit',sans-serif;
+  cursor:pointer;
+}
+
+.random-btn{
+  background:white;
+  color:#ff5e62;
+  font-weight:700;
+}
+
+.reset-btn{
+  background:rgba(255,255,255,.2);
+  color:white;
+}
+
+.history{
+  background:rgba(255,255,255,.15);
+  border-radius:20px;
+  padding:18px;
+}
+
+.history h3{
+  margin-bottom:12px;
+}
+
+.history-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.history-item{
+  background:white;
+  color:#ff5e62;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+}
+
+@media(max-width:600px){
+
+  .categories{
+    grid-template-columns:1fr;
   }
 
-  body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#ff9966,#ff5e62);
+  .controls{
+    flex-direction:column;
   }
 
-  .box{
-    width:420px;
-    background:#fff;
-    border-radius:25px;
-    padding:35px;
-    text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  .food-name{
+    font-size:28px;
   }
 
-  h1{
-    margin-top:0;
-    color:#333;
-  }
-
-  .category{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin:25px 0;
-  }
-
-  .category button{
-    padding:12px;
-    border:none;
-    border-radius:12px;
-    cursor:pointer;
-    font-size:16px;
-    background:#f1f1f1;
-    transition:.2s;
-    color:#333;
-  }
-
-  .category button:hover{
-    transform:scale(1.03);
-  }
-
-  .category button.active{
-    background:#ff5722;
-    color:white;
-    font-weight:bold;
-  }
-
-  #food{
-    height:70px;
-    line-height:70px;
-    font-size:30px;
-    font-weight:bold;
-    color:#ff5722;
-    margin:20px 0;
-  }
-
-  .spin{
-    animation:shake .12s infinite;
-  }
-
-  @keyframes shake{
-    0%{transform:translateX(-3px);}
-    25%{transform:translateX(3px);}
-    50%{transform:translateY(-2px);}
-    75%{transform:translateY(2px);}
-    100%{transform:translateX(0);}
-  }
-
-  #randomBtn{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:15px;
-    background:#ff5722;
-    color:white;
-    font-size:20px;
-    cursor:pointer;
-    transition:.2s;
-  }
-
-  #randomBtn:hover{
-    transform:scale(1.02);
-    background:#e64a19;
-  }
-
-  #randomBtn:disabled{
-    background:gray;
-    cursor:not-allowed;
-  }
+}
 
 </style>
 </head>
-
 <body>
 
-<div class="box">
+<div class="app">
 
-  <h1>🍜 สุ่มอาหาร 🍕</h1>
-
-  <div class="category">
-    <button onclick="selectCategory('breakfast', this)">
-      🍳 อาหารเช้า
-    </button>
-
-    <button onclick="selectCategory('lunch', this)">
-      🍛 อาหารกลางวัน
-    </button>
-
-    <button onclick="selectCategory('dinner', this)">
-      🍲 อาหารเย็น
-    </button>
-
-    <button onclick="selectCategory('snack', this)">
-      🍟 ของกินเล่น
-    </button>
+  <div class="header">
+    <h1>🍜 Food Random</h1>
+    <p>สุ่มเมนูวันนี้กันเลย</p>
   </div>
 
-  <div id="food">
-    เลือกหมวดก่อน
+  <div class="categories">
+    <button class="category-btn active" onclick="setCategory('breakfast',this)">🍳 อาหารเช้า</button>
+    <button class="category-btn" onclick="setCategory('lunch',this)">🍛 อาหารกลางวัน</button>
+    <button class="category-btn" onclick="setCategory('dinner',this)">🍲 อาหารเย็น</button>
+    <button class="category-btn" onclick="setCategory('snack',this)">🍟 ของกินเล่น</button>
   </div>
 
-  <button id="randomBtn" onclick="randomFood()">
-    🎲 สุ่มอาหาร
-  </button>
+  <div class="food-card">
+    <div>
+      <div class="food-name" id="foodName">กดสุ่มอาหาร</div>
+
+      <div class="google-link" id="googleLink">
+        <a id="googleSearch" href="#" target="_blank">
+          🔎 ค้นหาเมนูนี้ใน Google
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="random-btn" onclick="randomFood()">🎲 สุ่มอาหาร</button>
+    <button class="reset-btn" onclick="resetHistory()">🗑 ล้างประวัติ</button>
+  </div>
+
+  <div class="history">
+    <h3>📜 ประวัติที่สุ่ม</h3>
+    <div class="history-list" id="historyList"></div>
+  </div>
 
 </div>
 
+<audio id="spinSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f2b7d57b.mp3?filename=game-show-spin-74814.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 
-let currentCategory = "";
+const foods = {
 
-const menu = {
-
-breakfast: [
-"โจ๊กหมู","ข้าวต้มปลา","ไข่กระทะ","ข้าวเหนียวหมูปิ้ง","ปาท่องโก๋",
-"แซนด์วิช","ซีเรียล","ขนมปังปิ้ง","ไข่ลวก","ข้าวไข่เจียว",
-"ก๋วยจั๊บ","ข้าวมันไก่","ข้าวหมูแดง","โจ๊กไก่","ขนมจีบ",
-"ซาลาเปา","บะหมี่หมูแดง","ก๋วยเตี๋ยวหมู","ข้าวต้มกุ้ง","ข้าวผัด",
-"แพนเค้ก","วาฟเฟิล","โรตี","ข้าวคลุกกะปิ","ข้าวหน้าไก่",
-"ขนมจีน","ผัดซีอิ๊ว","ข้าวผัดอเมริกัน","ออมเล็ต","แฮมชีส",
-"ไข่ดาว","โยเกิร์ต","สลัด","น้ำเต้าหู้","ข้าวเหนียวไก่ทอด",
-"ครัวซองต์","เบเกิล","โดนัท","มาม่าต้ม","ต้มเลือดหมู",
-"หมูสะเต๊ะ","ก๋วยเตี๋ยวเรือ","ข้าวไข่ข้น","ติ่มซำ","ฮอตดอก",
-"เฟรนช์โทสต์","ข้าวหมูทอด","ข้าวหน้าไข่","ซุปข้าวโพด","แฮมเบอร์เกอร์"
+breakfast:[
+'โจ๊กหมู','โจ๊กไก่','ข้าวต้มปลา','ข้าวต้มหมู','ไข่กระทะ','ปาท่องโก๋','แซนด์วิช','ขนมปังปิ้ง','ไข่ลวก','ข้าวไข่เจียว',
+'ก๋วยจั๊บ','ข้าวมันไก่','ข้าวหมูแดง','ซาลาเปา','ติ่มซำ','บะหมี่หมูแดง','ก๋วยเตี๋ยวหมู','ข้าวผัด','แพนเค้ก','วาฟเฟิล',
+'โรตี','ข้าวหน้าไก่','ขนมจีน','ผัดซีอิ๊ว','ออมเล็ต','แฮมชีส','ไข่ดาว','โยเกิร์ต','สลัด','น้ำเต้าหู้',
+'ครัวซองต์','เบเกิล','โดนัท','มาม่าต้ม','ต้มเลือดหมู','หมูสะเต๊ะ','ก๋วยเตี๋ยวเรือ','ข้าวไข่ข้น','ฮอตดอก','เฟรนช์โทสต์',
+'ข้าวหมูทอด','ข้าวหน้าไข่','ซุปข้าวโพด','แฮมเบอร์เกอร์','ซีเรียล','ข้าวเหนียวหมูปิ้ง','ข้าวเหนียวไก่ทอด','ข้าวคลุกกะปิ','กาแฟกับขนมปัง','ข้าวผัดอเมริกัน'
 ],
 
-lunch: [
-"กะเพราไก่","กะเพราหมู","ผัดไทย","ราดหน้า","ผัดซีอิ๊ว",
-"ข้าวมันไก่","ข้าวหมูแดง","ข้าวขาหมู","ต้มยำกุ้ง","แกงเขียวหวาน",
-"แกงส้ม","ลาบหมู","ส้มตำ","ไก่ทอด","หมูทอดกระเทียม",
-"ผัดพริกแกง","ข้าวผัด","ก๋วยเตี๋ยวเรือ","เย็นตาโฟ","บะหมี่เกี๊ยว",
-"ก๋วยเตี๋ยวต้มยำ","ข้าวคลุกกะปิ","สปาเก็ตตี้","สเต๊ก","พิซซ่า",
-"เบอร์เกอร์","ซูชิ","ราเมง","ข้าวแกงกะหรี่","ข้าวหน้าเนื้อ",
-"คอหมูย่าง","เนื้อย่าง","ยำวุ้นเส้น","ยำมาม่า","หอยทอด",
-"ออส่วน","ข้าวซอย","น้ำเงี้ยว","ผัดขี้เมา","ข้าวไข่ข้น",
-"ปลาทอด","ปลานึ่ง","แกงป่า","แกงพะแนง","หมูกรอบ",
-"ข้าวอบไก่","ไก่อบ","ผัดวุ้นเส้น","กุ้งเผา","ข้าวหน้าเป็ด"
+lunch:[
+'กะเพราไก่','กะเพราหมู','ผัดไทย','ราดหน้า','ผัดซีอิ๊ว','ข้าวมันไก่','ข้าวหมูแดง','ข้าวขาหมู','ต้มยำกุ้ง','แกงเขียวหวาน',
+'แกงส้ม','ลาบหมู','ส้มตำ','ไก่ทอด','หมูทอดกระเทียม','ผัดพริกแกง','ข้าวผัด','ก๋วยเตี๋ยวเรือ','เย็นตาโฟ','บะหมี่เกี๊ยว',
+'ก๋วยเตี๋ยวต้มยำ','ข้าวคลุกกะปิ','สปาเก็ตตี้','สเต๊ก','พิซซ่า','เบอร์เกอร์','ซูชิ','ราเมง','ข้าวแกงกะหรี่','ข้าวหน้าเนื้อ',
+'คอหมูย่าง','เนื้อย่าง','ยำวุ้นเส้น','ยำมาม่า','หอยทอด','ออส่วน','ข้าวซอย','น้ำเงี้ยว','ผัดขี้เมา','ข้าวไข่ข้น',
+'ปลาทอด','ปลานึ่ง','แกงป่า','แกงพะแนง','หมูกรอบ','ข้าวอบไก่','ไก่อบ','ผัดวุ้นเส้น','กุ้งเผา','ข้าวหน้าเป็ด'
 ],
 
-dinner: [
-"ชาบู","หมูกระทะ","สเต๊ก","ซูชิ","ราเมง",
-"ข้าวมันไก่","ข้าวขาหมู","ข้าวหมูแดง","กะเพราเนื้อ","ผัดไทย",
-"ต้มยำกุ้ง","ลาบหมู","ส้มตำ","ไก่ย่าง","คอหมูย่าง",
-"เนื้อย่าง","ปลากะพงทอดน้ำปลา","ปลานึ่งซีอิ๊ว","แกงเขียวหวาน","แกงส้ม",
-"ข้าวซอย","น้ำเงี้ยว","ข้าวหน้าเนื้อ","ดงบุริ","โอเด้ง",
-"เทมปุระ","ยากิโซบะ","ข้าวแกงกะหรี่","สปาเก็ตตี้","ลาซานญ่า",
-"พิซซ่า","เบอร์เกอร์","ไก่ทอด","กุ้งเผา","ปูผัดผงกะหรี่",
-"ห่อหมก","ผัดขี้เมา","ผัดซีอิ๊ว","ราดหน้า","ยำทะเล",
-"ยำแซลมอน","ข้าวผัดปู","ข้าวไข่ข้น","หมูสะเต๊ะ","แกงพะแนง",
-"ข้าวอบสับปะรด","สุกี้","บาร์บีคิว","ข้าวหน้าเป็ด","แกงป่า"
+dinner:[
+'ชาบู','หมูกระทะ','สเต๊ก','ซูชิ','ราเมง','ข้าวมันไก่','ข้าวขาหมู','ข้าวหมูแดง','กะเพราเนื้อ','ผัดไทย',
+'ต้มยำกุ้ง','ลาบหมู','ส้มตำ','ไก่ย่าง','คอหมูย่าง','เนื้อย่าง','ปลากะพงทอดน้ำปลา','ปลานึ่งซีอิ๊ว','แกงเขียวหวาน','แกงส้ม',
+'ข้าวซอย','น้ำเงี้ยว','ข้าวหน้าเนื้อ','ดงบุริ','โอเด้ง','เทมปุระ','ยากิโซบะ','ข้าวแกงกะหรี่','สปาเก็ตตี้','ลาซานญ่า',
+'พิซซ่า','เบอร์เกอร์','ไก่ทอด','กุ้งเผา','ปูผัดผงกะหรี่','ห่อหมก','ผัดขี้เมา','ผัดซีอิ๊ว','ราดหน้า','ยำทะเล',
+'ยำแซลมอน','ข้าวผัดปู','ข้าวไข่ข้น','หมูสะเต๊ะ','แกงพะแนง','ข้าวอบสับปะรด','สุกี้','บาร์บีคิว','ข้าวหน้าเป็ด','แกงป่า'
 ],
 
-snack: [
-"เฟรนช์ฟรายส์","นักเก็ต","ไก่ทอด","โดนัท","เค้ก",
-"ไอศกรีม","บิงซู","โรตี","เครป","ป๊อปคอร์น",
-"มันฝรั่งทอด","ซาลาเปา","ขนมจีบ","ลูกชิ้นทอด","ไส้กรอกอีสาน",
-"หมูปิ้ง","ข้าวโพดอบเนย","วาฟเฟิล","แพนเค้ก","คุกกี้",
-"ชานมไข่มุก","ชาเย็น","โกโก้","น้ำปั่น","สมูทตี้",
-"ฮอตดอก","แซนด์วิช","พิซซ่าชิ้น","ปังเย็น","ขนมปังปิ้ง",
-"ถั่วทอด","ทาโกะยากิ","โอเด้ง","ซูชิคำ","ซาลาเปาทอด",
-"ชีสบอล","คอร์นด็อก","บราวนี่","ช็อกโกแลต","เยลลี่",
-"มาม่าผัด","ยำมาม่า","ขนมครก","โตเกียว","กล้วยทอด",
-"มันทอด","กุ้งชุบแป้งทอด","หอยทอด","ชีสเค้ก","มาการอง"
+snack:[
+'เฟรนช์ฟรายส์','นักเก็ต','ไก่ทอด','โดนัท','เค้ก','ไอศกรีม','บิงซู','โรตี','เครป','ป๊อปคอร์น',
+'มันฝรั่งทอด','ซาลาเปา','ขนมจีบ','ลูกชิ้นทอด','ไส้กรอกอีสาน','หมูปิ้ง','ข้าวโพดอบเนย','วาฟเฟิล','แพนเค้ก','คุกกี้',
+'ชานมไข่มุก','ชาเย็น','โกโก้','น้ำปั่น','สมูทตี้','ฮอตดอก','แซนด์วิช','พิซซ่าชิ้น','ปังเย็น','ขนมปังปิ้ง',
+'ถั่วทอด','ทาโกะยากิ','โอเด้ง','ซูชิคำ','ซาลาเปาทอด','ชีสบอล','คอร์นด็อก','บราวนี่','ช็อกโกแลต','เยลลี่',
+'มาม่าผัด','ยำมาม่า','ขนมครก','โตเกียว','กล้วยทอด','มันทอด','กุ้งชุบแป้งทอด','หอยทอด','ชีสเค้ก','มาการอง'
 ]
 
-};
+}
 
-function selectCategory(type, btn){
+let currentCategory='breakfast';
 
-  currentCategory = type;
+function setCategory(category,el){
 
-  document.querySelectorAll(".category button")
-  .forEach(button => button.classList.remove("active"));
+  currentCategory=category;
 
-  btn.classList.add("active");
+  document.querySelectorAll('.category-btn').forEach(btn=>{
+    btn.classList.remove('active');
+  })
 
-  document.getElementById("food").innerHTML =
-  "พร้อมสุ่ม 🎲";
+  el.classList.add('active');
+
 }
 
 function randomFood(){
 
-  if(currentCategory === ""){
-    alert("กรุณาเลือกหมวดอาหารก่อน");
-    return;
-  }
+  const sound=document.getElementById('spinSound');
+  const foodName=document.getElementById('foodName');
 
-  const foodBox = document.getElementById("food");
-  const btn = document.getElementById("randomBtn");
+  sound.currentTime=0;
+  sound.play();
 
-  btn.disabled = true;
+  const categoryFoods=foods[currentCategory];
 
-  foodBox.classList.add("spin");
+  foodName.classList.add('spin');
 
-  const foods = menu[currentCategory];
+  const rolling=setInterval(()=>{
 
-  const rolling = setInterval(() => {
+    const random=categoryFoods[Math.floor(Math.random()*categoryFoods.length)];
 
-    const random =
-      foods[Math.floor(Math.random() * foods.length)];
+    foodName.innerText=random;
 
-    foodBox.innerHTML = random;
+  },100)
 
-  },100);
-
-  setTimeout(() => {
+  setTimeout(()=>{
 
     clearInterval(rolling);
 
-    const finalFood =
-      foods[Math.floor(Math.random() * foods.length)];
+    const finalFood=categoryFoods[Math.floor(Math.random()*categoryFoods.length)];
 
-    foodBox.innerHTML = "🎉 " + finalFood;
+    foodName.innerText='🎉 '+finalFood;
 
-    foodBox.classList.remove("spin");
+    foodName.classList.remove('spin');
 
-    btn.disabled = false;
+    const googleLink=document.getElementById('googleLink');
+    const googleSearch=document.getElementById('googleSearch');
 
-  },3000);
+    googleSearch.href=`https://www.google.com/search?q=${encodeURIComponent(finalFood)}`;
+
+    googleLink.style.display='block';
+
+    saveHistory(finalFood);
+
+  },3000)
 
 }
+
+function saveHistory(food){
+
+  let history=JSON.parse(localStorage.getItem('foodHistory')) || [];
+
+  history.unshift(food);
+
+  if(history.length>12){
+    history.pop();
+  }
+
+  localStorage.setItem('foodHistory',JSON.stringify(history));
+
+  renderHistory();
+
+}
+
+function renderHistory(){
+
+  const history=JSON.parse(localStorage.getItem('foodHistory')) || [];
+
+  const list=document.getElementById('historyList');
+
+  list.innerHTML='';
+
+  history.forEach(item=>{
+
+    const div=document.createElement('div');
+
+    div.className='history-item';
+
+    div.innerText=item;
+
+    list.appendChild(div);
+
+  })
+
+}
+
+function resetHistory(){
+
+  localStorage.removeItem('foodHistory');
+
+  renderHistory();
+
+}
+
+renderHistory();
 
 </script>
 
